@@ -1,0 +1,5 @@
+set,ordinary validation,shifted validation,KDDTest+,ordinary matches test,shifted matches test
+A (main),Random Forest > MLP > Autoencoder,Autoencoder > MLP > Random Forest,Autoencoder > MLP > Random Forest,False,True
+B,Random Forest > MLP > Autoencoder,Autoencoder > Random Forest > MLP,Autoencoder > MLP > Random Forest,False,False
+C,Random Forest > MLP > Autoencoder,MLP > Random Forest > Autoencoder,Autoencoder > MLP > Random Forest,False,False
+D,Random Forest > MLP > Autoencoder,MLP > Random Forest > Autoencoder,Autoencoder > MLP > Random Forest,False,False

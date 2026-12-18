@@ -1,6 +1,6 @@
 """Run the whole experiment: data -> RF, MLP, autoencoder (3 seeds) -> tables and figures.
 
-    python run_all.py            # full run incl. extra experiments, ~10-12 minutes on a laptop CPU
+    python run_all.py            # full run incl. extra experiments, ~15 minutes on a laptop CPU
     python run_all.py --no-extra # main results only, ~2 minutes
     python run_all.py --quick    # 10% of the data, 3 epochs, 1 seed: smoke test
 
@@ -177,6 +177,7 @@ def run(quick=False, verbose=False, extra=True):
         print("\n=== Validation with held-out attack types (mean over seeds) ===")
         print(more["holdout_summary"].round(3).to_string())
         print(more["holdout_types"].round(3).to_string())
+        print(more["holdout_ranking"].to_string())
     return dict(ds=ds, runs=runs, histories=histories, fitted=fitted, metrics=metrics,
                 per_category=per_cat, summary=summary, category_summary=cat_summary,
                 **followup, **more)
@@ -217,16 +218,28 @@ def extra_experiments(ds, runs, fitted, timings, seeds, max_epochs, quick):
     cost = ex.cost_table(ds, fitted, timings, runs, seed)
     cost.round(4).to_csv(out / "cost.csv", index=False)
 
-    # 5. Validation with held-out attack types.
-    hv, hv_types = ex.holdout_validation(seeds, max_epochs, frac=0.1 if quick else 1.0)
+    # 5. Validation with held-out attack types: the main set (A) and three other choices.
+    hs, hs_types = ex.holdout_sets(seeds, max_epochs, frac=0.1 if quick else 1.0)
+    hs.to_csv(out / "holdout_sets.csv", index=False)
+    hs_summary = ex.mean_over_seeds(hs, ["set", "model"])
+    hs_summary.round(4).to_csv(out / "holdout_sets_summary.csv")
+    hs_types.round(4).to_csv(out / "holdout_sets_types.csv", index=False)
+    hs_ranking = ex.holdout_ranking(hs)
+    hs_ranking.to_csv(out / "holdout_sets_ranking.csv")
+    main_set = next(iter(config.HOLDOUT_SETS))
+    hv = hs[hs["set"] == main_set].drop(columns="set")
     hv.to_csv(out / "holdout_validation.csv", index=False)
     hv_summary = ex.mean_over_seeds(hv, ["model"])
     hv_summary.round(4).to_csv(out / "holdout_validation_summary.csv")
+    hv_types = (hs_types[hs_types["set"] == main_set].drop(columns="set")
+                .set_index(["label", "category", "n"]))
     hv_types.round(4).to_csv(out / "holdout_types.csv")
     return dict(ae_feature_shares=shares, ae_feature_share_table=share_table, rf_importance=imp,
                 sensitivity=sens, sensitivity_summary=sens_summary, ablation=abl,
                 ablation_summary=abl_summary, log_squash=squash, cost=cost,
-                holdout_validation=hv, holdout_summary=hv_summary, holdout_types=hv_types)
+                holdout_validation=hv, holdout_summary=hv_summary, holdout_types=hv_types,
+                holdout_sets=hs, holdout_sets_summary=hs_summary, holdout_sets_types=hs_types,
+                holdout_ranking=hs_ranking)
 
 
 def follow_up_analyses(ds, runs, per_cat, cat_mean, metrics, seed):

@@ -19,7 +19,7 @@ python3 -m venv .venv                       # tested with Python 3.13
 .venv/bin/pip install -r requirements.txt   # pinned versions
 .venv/bin/python scripts/download_data.py   # fetches + verifies the 3 data files
 .venv/bin/python -m tests.test_pipeline     # leakage and sanity checks, ~5 s
-.venv/bin/python run_all.py                 # everything, ~10-12 min on a laptop CPU
+.venv/bin/python run_all.py                 # everything, ~15 min on a laptop CPU
 .venv/bin/python run_all.py --no-extra      # main results only, ~2 min
 .venv/bin/python run_all.py --quick         # 10% of the data, 3 epochs: ~10 s smoke test
 ```
@@ -110,8 +110,9 @@ threshold.
 * *Validation with held-out attack types*: one training attack type per category (`back`,
   `satan`, `warezclient`, `buffer_overflow`) is removed from training and used as "unseen"
   attacks in validation, to test whether such a validation set predicts test results better than
-  the ordinary one (`holdout_validation_summary.csv`, `holdout_types.csv`). Test data is not used
-  to choose anything.
+  the ordinary one (`holdout_validation_summary.csv`, `holdout_types.csv`). Repeated for three
+  other choices of held-out types to check how much the result depends on that choice
+  (`holdout_sets_*.csv`). Test data is not used to choose anything.
 
 ## Changes from the proposal
 

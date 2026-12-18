@@ -210,20 +210,27 @@ def holdout_validation(seeds, max_epochs=None, frac=1.0, labels=None):
             # Thresholds chosen on validation data only:
             thr5 = ev.far_threshold(sv[v.y == 0], 0.05)          # 5% of validation normal traffic
             thr_f1 = ev.best_f1_threshold(y_shift, s_shift)      # best F1 on shifted validation
+            thr_f1_ord = ev.best_f1_threshold(v.y, sv)           # best F1 on ordinary validation
             m_val = ev.binary_metrics(v.y, sv, thr)
             m_shift = ev.binary_metrics(y_shift, s_shift, thr)
             m_test = ev.binary_metrics(t.y, st, thr)
             m_test_f1 = ev.binary_metrics(t.y, st, thr_f1)
+            m_test_f1_ord = ev.binary_metrics(t.y, st, thr_f1_ord)
+            type_rates = [np.mean(sh[(h.df["label"] == lab).to_numpy()] >= thr) for lab in labels
+                          if (h.df["label"] == lab).any()]
             rows.append({
                 "model": kind, "seed": seed,
                 "val_f1 (ordinary)": m_val["f1"],
                 "val_f1 (shifted)": m_shift["f1"],
                 "held-out types detected": float(np.mean(sh >= thr)),
+                "held-out detected (mean over types)": float(np.mean(type_rates)),
                 "held-out detected @5% val FAR": float(np.mean(sh >= thr5)),
                 "test_f1": m_test["f1"],
                 "test_far": m_test["false_alarm_rate"],
                 "test_f1 @shifted-val-F1 threshold": m_test_f1["f1"],
                 "test_far @shifted-val-F1 threshold": m_test_f1["false_alarm_rate"],
+                "test_f1 @ordinary-val-F1 threshold": m_test_f1_ord["f1"],
+                "test_far @ordinary-val-F1 threshold": m_test_f1_ord["false_alarm_rate"],
             })
             for lab in labels:
                 m = (h.df["label"] == lab).to_numpy()
@@ -234,3 +241,42 @@ def holdout_validation(seeds, max_epochs=None, frac=1.0, labels=None):
     per_type = (per_type.groupby(["label", "category", "n", "model"], sort=False)["detected"].mean()
                 .unstack("model").reindex(labels, level=0))
     return rows, per_type
+
+
+def holdout_sets(seeds, max_epochs=None, frac=1.0, sets=None):
+    """Repeat `holdout_validation` for several choices of held-out attack types.
+
+    The first set in config.HOLDOUT_SETS is the main one (section 18); the others rotate through
+    the remaining training attack types, one per category, so that every Probe type is held out
+    once. Returns (one row per set, model and seed; detection per held-out type and set).
+    """
+    sets = sets or config.HOLDOUT_SETS
+    rows, types = [], []
+    for name, labels in sets.items():
+        print(f"held-out set {name}: {', '.join(labels)}", flush=True)
+        r, t = holdout_validation(seeds, max_epochs, frac, labels)
+        rows.append(r.assign(set=name))
+        types.append(t.reset_index().assign(set=name))
+    rows = pd.concat(rows, ignore_index=True)
+    rows.insert(0, "set", rows.pop("set"))
+    types = pd.concat(types, ignore_index=True)
+    types.insert(0, "set", types.pop("set"))
+    return rows, types
+
+
+def holdout_ranking(rows):
+    """Per held-out set: does each validation set rank the three models like the test set does?
+
+    Rankings use the mean over seeds of F1 at each model's main operating point. The test ranking
+    is that of the *retrained* models (trained without the held-out types) on KDDTest+.
+    """
+    m = rows.drop(columns="seed").groupby(["set", "model"], sort=False).mean()
+    out = []
+    for name, g in m.groupby(level="set", sort=False):
+        g = g.droplevel("set")
+        order = lambda col: " > ".join(g[col].sort_values(ascending=False).index)
+        o_ord, o_shift, o_test = order("val_f1 (ordinary)"), order("val_f1 (shifted)"), order("test_f1")
+        out.append({"set": name, "ordinary validation": o_ord, "shifted validation": o_shift,
+                    "KDDTest+": o_test, "ordinary matches test": o_ord == o_test,
+                    "shifted matches test": o_shift == o_test})
+    return pd.DataFrame(out).set_index("set")

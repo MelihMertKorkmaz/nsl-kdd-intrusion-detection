@@ -49,3 +49,12 @@ EXPLAIN_LABELS = ["neptune", "smurf", "ipsweep", "mscan", "apache2", "processtab
 # whether such a validation set predicts test performance better than the ordinary one.
 # Not the largest type of each category (neptune is 70% of DoS), but each has enough rows.
 HOLDOUT_LABELS = ["back", "satan", "warezclient", "buffer_overflow"]
+
+# Robustness check (end of section 18): other choices of held-out types, one per category.
+# The four Probe types are each held out once; neptune is never held out (70% of DoS).
+HOLDOUT_SETS = {
+    "A (main)": HOLDOUT_LABELS,
+    "B": ["smurf", "ipsweep", "guess_passwd", "rootkit"],
+    "C": ["teardrop", "portsweep", "warezmaster", "loadmodule"],
+    "D": ["pod", "nmap", "imap", "perl"],
+}

@@ -1,4 +1,4 @@
 model,size,size unit,train seconds (mean),train seconds (std),"predict seconds, KDDTest+","ms per 1,000 connections"
-MLP,9985,weights,5.501,0.7582,0.0021,0.0953
-Autoencoder,21066,weights,23.1147,1.4806,0.0114,0.5071
-Random Forest,108984,tree nodes,1.1597,0.0733,0.0265,1.175
+MLP,9985,weights,5.387,0.7992,0.0016,0.0702
+Autoencoder,21066,weights,22.7655,1.4104,0.0109,0.4816
+Random Forest,108984,tree nodes,1.0729,0.0167,0.0158,0.6991

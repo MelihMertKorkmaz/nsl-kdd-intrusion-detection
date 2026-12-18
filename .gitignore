@@ -11,3 +11,6 @@ data/raw/
 
 # Study notes, not part of the project submission
 lecture/
+
+# Local documents (e.g. course forms)
+*.docx

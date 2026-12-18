@@ -1,0 +1,4 @@
+model,val_f1 (ordinary),val_f1 (shifted),held-out types detected,held-out detected @5% val FAR,test_f1,test_far,test_f1 @shifted-val-F1 threshold,test_far @shifted-val-F1 threshold
+MLP,0.9988,0.9096,0.5993,0.7182,0.7155,0.0723,0.829,0.1067
+Autoencoder,0.9604,0.9474,0.8635,0.8633,0.9025,0.1162,0.9003,0.1128
+Random Forest,0.9992,0.9037,0.5743,0.8323,0.694,0.0207,0.9221,0.1285

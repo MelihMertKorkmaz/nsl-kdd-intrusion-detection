@@ -1,0 +1,73 @@
+split,seed,comparison,rows,n,only_A_correct,only_B_correct,p_value
+test,42,Autoencoder vs MLP,all rows,22544,3365,918,0.0
+test,42,Autoencoder vs MLP,R2L,2887,1657,68,0.0
+test,42,Autoencoder vs MLP,U2R,67,37,0,1.4551915228366852e-11
+test,42,Autoencoder vs MLP,unseen attacks,3750,1840,3,0.0
+test,42,Autoencoder vs Random Forest,all rows,22544,4015,1303,4.5475146e-317
+test,42,Autoencoder vs Random Forest,R2L,2887,1833,0,0.0
+test,42,Autoencoder vs Random Forest,U2R,67,48,0,7.105427357601002e-15
+test,42,Autoencoder vs Random Forest,unseen attacks,3750,2308,3,0.0
+test,42,MLP vs Random Forest,all rows,22544,838,573,1.8087492837899776e-12
+test,42,MLP vs Random Forest,R2L,2887,251,7,6.176342807696075e-65
+test,42,MLP vs Random Forest,U2R,67,13,2,0.00738525390625
+test,42,MLP vs Random Forest,unseen attacks,3750,575,107,2.502483684599544e-78
+test,43,Autoencoder vs MLP,all rows,22544,3348,806,0.0
+test,43,Autoencoder vs MLP,R2L,2887,1665,115,0.0
+test,43,Autoencoder vs MLP,U2R,67,39,0,3.637978807091713e-12
+test,43,Autoencoder vs MLP,unseen attacks,3750,1822,2,0.0
+test,43,Autoencoder vs Random Forest,all rows,22544,3662,1138,2.4075506010859926e-305
+test,43,Autoencoder vs Random Forest,R2L,2887,1811,13,0.0
+test,43,Autoencoder vs Random Forest,U2R,67,48,0,7.105427357601002e-15
+test,43,Autoencoder vs Random Forest,unseen attacks,3750,1964,2,0.0
+test,43,MLP vs Random Forest,all rows,22544,752,770,0.6630291086216041
+test,43,MLP vs Random Forest,R2L,2887,267,19,3.6195399112312575e-57
+test,43,MLP vs Random Forest,U2R,67,11,2,0.0224609375
+test,43,MLP vs Random Forest,unseen attacks,3750,466,324,4.917801655212383e-07
+test,44,Autoencoder vs MLP,all rows,22544,2830,651,1.75e-321
+test,44,Autoencoder vs MLP,R2L,2887,1603,21,0.0
+test,44,Autoencoder vs MLP,U2R,67,35,0,5.820766091346741e-11
+test,44,Autoencoder vs MLP,unseen attacks,3750,1344,2,0.0
+test,44,Autoencoder vs Random Forest,all rows,22544,3544,1063,3.252748878754222e-308
+test,44,Autoencoder vs Random Forest,R2L,2887,1811,0,0.0
+test,44,Autoencoder vs Random Forest,U2R,67,49,0,3.552713678800501e-15
+test,44,Autoencoder vs Random Forest,unseen attacks,3750,1846,2,0.0
+test,44,MLP vs Random Forest,all rows,22544,819,517,1.3400653482658334e-16
+test,44,MLP vs Random Forest,R2L,2887,235,6,1.48411094703825e-61
+test,44,MLP vs Random Forest,U2R,67,17,3,0.0025768280029296875
+test,44,MLP vs Random Forest,unseen attacks,3750,572,70,7.066900220516799e-99
+test21,42,Autoencoder vs MLP,all rows,11850,3365,728,0.0
+test21,42,Autoencoder vs MLP,R2L,2887,1657,68,0.0
+test21,42,Autoencoder vs MLP,U2R,67,37,0,1.4551915228366852e-11
+test21,42,Autoencoder vs MLP,unseen attacks,3740,1840,3,0.0
+test21,42,Autoencoder vs Random Forest,all rows,11850,4015,1112,0.0
+test21,42,Autoencoder vs Random Forest,R2L,2887,1833,0,0.0
+test21,42,Autoencoder vs Random Forest,U2R,67,48,0,7.105427357601002e-15
+test21,42,Autoencoder vs Random Forest,unseen attacks,3740,2308,3,0.0
+test21,42,MLP vs Random Forest,all rows,11850,838,572,1.4637270522482591e-12
+test21,42,MLP vs Random Forest,R2L,2887,251,7,6.176342807696075e-65
+test21,42,MLP vs Random Forest,U2R,67,13,2,0.00738525390625
+test21,42,MLP vs Random Forest,unseen attacks,3740,575,107,2.502483684599544e-78
+test21,43,Autoencoder vs MLP,all rows,11850,3348,635,0.0
+test21,43,Autoencoder vs MLP,R2L,2887,1665,115,0.0
+test21,43,Autoencoder vs MLP,U2R,67,39,0,3.637978807091713e-12
+test21,43,Autoencoder vs MLP,unseen attacks,3740,1822,2,0.0
+test21,43,Autoencoder vs Random Forest,all rows,11850,3662,967,0.0
+test21,43,Autoencoder vs Random Forest,R2L,2887,1811,13,0.0
+test21,43,Autoencoder vs Random Forest,U2R,67,48,0,7.105427357601002e-15
+test21,43,Autoencoder vs Random Forest,unseen attacks,3740,1964,2,0.0
+test21,43,MLP vs Random Forest,all rows,11850,752,770,0.6630291086216041
+test21,43,MLP vs Random Forest,R2L,2887,267,19,3.6195399112312575e-57
+test21,43,MLP vs Random Forest,U2R,67,11,2,0.0224609375
+test21,43,MLP vs Random Forest,unseen attacks,3740,466,324,4.917801655212383e-07
+test21,44,Autoencoder vs MLP,all rows,11850,2830,483,0.0
+test21,44,Autoencoder vs MLP,R2L,2887,1603,21,0.0
+test21,44,Autoencoder vs MLP,U2R,67,35,0,5.820766091346741e-11
+test21,44,Autoencoder vs MLP,unseen attacks,3740,1344,2,0.0
+test21,44,Autoencoder vs Random Forest,all rows,11850,3544,894,0.0
+test21,44,Autoencoder vs Random Forest,R2L,2887,1811,0,0.0
+test21,44,Autoencoder vs Random Forest,U2R,67,49,0,3.552713678800501e-15
+test21,44,Autoencoder vs Random Forest,unseen attacks,3740,1846,2,0.0
+test21,44,MLP vs Random Forest,all rows,11850,819,516,1.033816858906251e-16
+test21,44,MLP vs Random Forest,R2L,2887,235,6,1.48411094703825e-61
+test21,44,MLP vs Random Forest,U2R,67,17,3,0.0025768280029296875
+test21,44,MLP vs Random Forest,unseen attacks,3740,572,70,7.066900220516799e-99

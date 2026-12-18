@@ -1,0 +1,4 @@
+model,recall,false_alarm_rate,false_alerts_per_10k_normal,precision_at_0.5,precision_at_0.1,precision_at_0.01,precision_at_0.001,false_per_true_alert_at_0.01
+MLP @0.5,0.6754,0.0724,723.9213,0.9032,0.509,0.0861,0.0093,10.6117
+Autoencoder @p95,0.8947,0.1162,1161.9126,0.8851,0.4611,0.0722,0.0076,12.8568
+Random Forest @0.5,0.6267,0.0269,269.4539,0.9588,0.721,0.1902,0.0228,4.2565

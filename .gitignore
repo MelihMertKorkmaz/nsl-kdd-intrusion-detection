@@ -1,0 +1,13 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# NSL-KDD files are downloaded by scripts/download_data.py (checksums verified there)
+data/raw/
+
+# Study notes, not part of the project submission
+lecture/

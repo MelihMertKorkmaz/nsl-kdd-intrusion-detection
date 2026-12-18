@@ -1,0 +1,19 @@
+feature,log1p + min-max,min-max only
+duration,0.259926,0.00035
+src_bytes,0.259218,0.0
+dst_bytes,0.314575,1e-06
+wrong_fragment,1.0,1.0
+urgent,0.646241,0.5
+hot,0.252166,0.025974
+num_failed_logins,0.430677,0.25
+num_compromised,0.077707,0.000134
+su_attempted,1.0,1.0
+num_root,0.18046,0.000536
+num_file_creations,0.183169,0.023256
+num_shells,0.63093,0.5
+num_access_files,0.30103,0.111111
+num_outbound_cmds,,
+count,0.434099,0.027397
+srv_count,0.352214,0.015656
+dst_host_count,1.0,1.0
+dst_host_srv_count,0.75,0.247059

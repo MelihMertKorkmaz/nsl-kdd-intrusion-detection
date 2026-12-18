@@ -1,0 +1,5 @@
+label,category,n,MLP,Autoencoder,Random Forest
+back,DoS,956,0.0,0.9582,0.0
+satan,Probe,3633,0.907,0.9883,0.8703
+warezclient,R2L,890,0.0007,0.2476,0.0
+buffer_overflow,U2R,30,0.2,1.0,0.0778

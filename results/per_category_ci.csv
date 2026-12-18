@@ -1,0 +1,31 @@
+split,model,group,n,rate,ci_low,ci_high
+test,MLP @0.5,Normal,9711,0.0724,0.0674,0.0777
+test,MLP @0.5,DoS,7458,0.8349,0.8263,0.8432
+test,MLP @0.5,Probe,2421,0.841,0.8259,0.855
+test,MLP @0.5,R2L,2887,0.1325,0.1207,0.1454
+test,MLP @0.5,U2R,67,0.3184,0.2193,0.4372
+test,Autoencoder @p95,Normal,9711,0.1162,0.11,0.1227
+test,Autoencoder @p95,DoS,7458,0.9501,0.9449,0.9548
+test,Autoencoder @p95,Probe,2421,0.9836,0.9777,0.988
+test,Autoencoder @p95,R2L,2887,0.6776,0.6604,0.6944
+test,Autoencoder @p95,U2R,67,0.8706,0.7699,0.9312
+test,Random Forest @0.5,Normal,9711,0.0269,0.0239,0.0304
+test,Random Forest @0.5,DoS,7458,0.8113,0.8023,0.82
+test,Random Forest @0.5,Probe,2421,0.7599,0.7425,0.7765
+test,Random Forest @0.5,R2L,2887,0.0493,0.042,0.0578
+test,Random Forest @0.5,U2R,67,0.1493,0.0831,0.2534
+test21,MLP @0.5,Normal,2152,0.3264,0.3069,0.3465
+test21,MLP @0.5,DoS,4342,0.7165,0.7029,0.7297
+test21,MLP @0.5,Probe,2402,0.8397,0.8245,0.8538
+test21,MLP @0.5,R2L,2887,0.1325,0.1207,0.1454
+test21,MLP @0.5,U2R,67,0.3184,0.2193,0.4372
+test21,Autoencoder @p95,Normal,2152,0.4545,0.4335,0.4756
+test21,Autoencoder @p95,DoS,4342,0.9204,0.912,0.9281
+test21,Autoencoder @p95,Probe,2402,0.9835,0.9776,0.9879
+test21,Autoencoder @p95,R2L,2887,0.6776,0.6604,0.6944
+test21,Autoencoder @p95,U2R,67,0.8706,0.7699,0.9312
+test21,Random Forest @0.5,Normal,2152,0.1216,0.1085,0.1361
+test21,Random Forest @0.5,DoS,4342,0.6759,0.6618,0.6896
+test21,Random Forest @0.5,Probe,2402,0.758,0.7404,0.7747
+test21,Random Forest @0.5,R2L,2887,0.0493,0.042,0.0578
+test21,Random Forest @0.5,U2R,67,0.1493,0.0831,0.2534
